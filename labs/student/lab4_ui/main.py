@@ -185,8 +185,7 @@ def create_memo(memo: MemoCreate, user: User = Depends(get_current_user),
 def list_memos(request: Request, user: User = Depends(get_current_user),
                db: Session = Depends(get_db)):
     memos = db.query(Memo).filter(Memo.user_id == user.id).all()
-    # ===== TODO: 이 부분을 완성하세요 (위 설명의 순서를 따라가세요) =====
-    return templates.TemplateResponse(request, "memos.html", {"memos": memos})  # TODO: username 추가
+    return templates.TemplateResponse(request, "memos.html", {"memos": memos, "username": user.username})
 
 
 # ---------------------------------------------------------------
@@ -200,6 +199,8 @@ def update_memo(memo_id: int, memo: MemoUpdate, user: User = Depends(get_current
     db_memo = db.query(Memo).filter(Memo.id == memo_id, Memo.user_id == user.id).first()
     if db_memo is None:
         raise HTTPException(status_code=404, detail="메모를 찾을 수 없습니다")
+    if db_memo.user_id != user.id:
+        raise HTTPException(404)
     if memo.title is not None:
         db_memo.title = memo.title
     if memo.content is not None:
