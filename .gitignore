@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.vscode/
+
+labs/instructor/
+lesson_plan/fastapi_lesson_instructor.html
+
+.env*
+!.env.example
